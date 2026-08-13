@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>今日一罐 · Daily Jar</title>
+<title>Daily Jar · Daily Jar</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; overflow:hidden; touch-action:none; overscroll-behavior:none;
@@ -179,54 +179,54 @@
 <div id="grain"></div>
 <div id="app">
   <div id="hdr">
-    <div class="brand">今日一罐<small>DAILY&nbsp;JAR</small></div>
+    <div class="brand">Daily Jar<small>DAILY&nbsp;JAR</small></div>
     <div class="mid">
-      <div id="nextWrap"><canvas id="nextC" width="80" height="80"></canvas><span>下一个</span></div>
+      <div id="nextWrap"><canvas id="nextC" width="80" height="80"></canvas><span>NEXT</span></div>
       <button class="hbtn" id="dexBtn">🔭</button>
       <button class="hbtn" id="mute">🔊</button>
     </div>
-    <div class="scorebox"><span id="score">0</span><span id="mult"></span><div id="best">最高 0</div><div id="ghost"></div></div>
+    <div class="scorebox"><span id="score">0</span><span id="mult"></span><div id="best">Best 0</div><div id="ghost"></div></div>
   </div>
   <div id="chain"></div>
-  <div id="feverRow"><div id="feverFill"></div><span id="feverTxt">罐灵能量</span></div>
+  <div id="feverRow"><div id="feverFill"></div><span id="feverTxt">JAR SPIRIT</span></div>
   <div id="timeRow"><div id="timeFill"></div><span id="timeTxt">90.0</span></div>
-  <div id="heartRow"><b>罐心</b><span id="hearts">❤️❤️❤️❤️❤️</span></div>
+  <div id="heartRow"><b>Hearts</b><span id="hearts">❤️❤️❤️❤️❤️</span></div>
   <div id="cwrap">
     <canvas id="game"></canvas>
     <div id="seedTag"></div>
     <div id="combo"></div>
 
     <div class="ovl show" id="modeSel">
-      <h1>今日一罐</h1>
-      <p>同样的命运,不同的手法 · 每天全球同一罐</p>
+      <h1>Daily Jar</h1>
+      <p>Same fate, different hands · One global jar every day</p>
       <div id="menuStats"></div>
-      <button class="mbtn classic" id="mDaily">今日挑战<small id="dailyLabel">全球同款一罐 · 今日剩 3 次</small></button>
-      <button class="mbtn free" id="mFree">自由练习<small>无倒计时 · 无限次 · 练手感解图鉴</small></button>
-      <button class="mbtn sprint" id="mSprint">90 秒对决<small>合成加时间,手慢即终结</small></button>
-      <button class="mbtn defend" id="mDefend">守罐模式<small id="defendLabel">波次入侵 · 动物自动反击 · 守到第几波?</small></button>
-      <button class="mbtn vs" id="mVs">双人对决<small>同一台手机轮流上 · 同一罐 · 分高者胜</small></button>
-      <button class="lnk" id="skinBtn">🎨 换皮肤(动物 ⇄ 宇宙)</button>
+      <button class="mbtn classic" id="mDaily">Daily Run<small id="dailyLabel">Same jar worldwide · 3  tries left today</small></button>
+      <button class="mbtn free" id="mFree">Free Play<small>No timer · unlimited · unlock the dex</small></button>
+      <button class="mbtn sprint" id="mSprint">90s Duel<small>Merges add time — slow hands lose</small></button>
+      <button class="mbtn defend" id="mDefend">Jar Defense<small id="defendLabel">Waves invade · animals fight back</small></button>
+      <button class="mbtn vs" id="mVs">2P Versus<small>Pass & play · same jar · high score wins</small></button>
+      <button class="lnk" id="skinBtn">🎨 Skin (Animals ⇄ Cosmos)</button>
     </div>
 
     <div class="ovl" id="over">
       <canvas id="shareC" width="640" height="880"></canvas>
       <div class="btnrow">
-        <button class="btn mode" id="replayBtn">看回放</button>
-        <button class="btn save" id="saveBtn">保存战绩</button>
-        <button class="btn again" id="againBtn">再来一罐</button>
-        <button class="btn mode" id="modeBtn">换模式</button>
+        <button class="btn mode" id="replayBtn">Replay</button>
+        <button class="btn save" id="saveBtn">Save Card</button>
+        <button class="btn again" id="againBtn">One More Jar</button>
+        <button class="btn mode" id="modeBtn">Modes</button>
       </div>
     </div>
 
     <div class="ovl" id="dex">
       <div class="panel">
-        <h2>🔭 天体图鉴</h2>
-        <div class="sub">本局解锁 · 正式版将云端永久保存</div>
+        <h2>🔭 Creature Dex</h2>
+        <div class="sub">Session unlocks · cloud save in full release</div>
         <div id="dexGrid"></div>
         <div id="dexFoot"></div>
         <div style="text-align:center;margin-top:12px">
-          <button class="btn mode" id="demoBtn">🎭 小剧场</button>
-          <button class="btn mode" id="dexClose">关闭</button>
+          <button class="btn mode" id="demoBtn">🎭 Show</button>
+          <button class="btn mode" id="dexClose">Close</button>
         </div>
       </div>
     </div>
@@ -263,44 +263,44 @@ const PLATFORM = (() => {
   };
 })();
 
-/* ================= 每日种子 ================= */
+/* ================= 每种子 ================= */
 const today = new Date();
-const dateStr = (today.getMonth()+1)+'月'+today.getDate()+'日';
+const dateStr = (today.getMonth()+1)+'/'+today.getDate()+'';
 const seedStr = today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let rng = mulberry32(seedStr);
-document.getElementById('seedTag').textContent = '每日一罐 · 全球同一片宇宙 #'+seedStr;
+document.getElementById('seedTag').textContent = 'One jar a day · same universe worldwide #'+seedStr;
 
 /* ================= 皮肤系统:两套进化链,物理半径完全一致 ================= */
 const SKINS = {
   animal: {
-    label:'圆滚滚动物', dark:false,
+    label:'Chubby Animals', dark:false,
     tiers: [
-      {n:'蚂蚁', r:15,  hi:'#FFB08A', c:'#C96A4A', c2:'#8A3A24', kind:'ant',      face:{asym:1}},
-      {n:'老鼠', r:20,  hi:'#F0ECF5', c:'#B5AEC2', c2:'#7E7690', kind:'mouse',    face:{asym:1}},
-      {n:'兔子', r:26,  hi:'#FFFBFC', c:'#F5DEE4', c2:'#DCA8BC', kind:'rabbit',   face:{buck:1}},
-      {n:'猫',   r:33,  hi:'#FFDCAC', c:'#F2A65A', c2:'#C97A2E', kind:'cat',      face:{cross:1}},
-      {n:'狗',   r:41,  hi:'#EDD2AE', c:'#C49A6A', c2:'#8F6A42', kind:'dog',      face:{tongue:1, asym:1}},
-      {n:'猪',   r:50,  hi:'#FFDCE4', c:'#F79FB4', c2:'#D96A8A', kind:'pig',      face:{tiny:1}},
-      {n:'牛',   r:60,  hi:'#FFFFFF', c:'#EDE8E0', c2:'#B8B0A4', kind:'cow',      face:{brow:1}},
-      {n:'象',   r:72,  hi:'#CFDEEC', c:'#8FA8C0', c2:'#5A7490', kind:'elephant', face:{tiny:1}},
-      {n:'鲸鱼', r:86,  hi:'#A4CEF2', c:'#4A88C8', c2:'#28568C', kind:'whale',    face:{asym:1}},
-      {n:'神龙', r:100, hi:'#FFE9A0', c:'#F2B93D', c2:'#C9701A', kind:'dragon',   face:{}},
+      {n:'Ant', r:15,  hi:'#FFB08A', c:'#C96A4A', c2:'#8A3A24', kind:'ant',      face:{asym:1}},
+      {n:'Mouse', r:20,  hi:'#F0ECF5', c:'#B5AEC2', c2:'#7E7690', kind:'mouse',    face:{asym:1}},
+      {n:'Rabbit', r:26,  hi:'#FFFBFC', c:'#F5DEE4', c2:'#DCA8BC', kind:'rabbit',   face:{buck:1}},
+      {n:'Cat',   r:33,  hi:'#FFDCAC', c:'#F2A65A', c2:'#C97A2E', kind:'cat',      face:{cross:1}},
+      {n:'Dog',   r:41,  hi:'#EDD2AE', c:'#C49A6A', c2:'#8F6A42', kind:'dog',      face:{tongue:1, asym:1}},
+      {n:'Pig',   r:50,  hi:'#FFDCE4', c:'#F79FB4', c2:'#D96A8A', kind:'pig',      face:{tiny:1}},
+      {n:'Cow',   r:60,  hi:'#FFFFFF', c:'#EDE8E0', c2:'#B8B0A4', kind:'cow',      face:{brow:1}},
+      {n:'Elephant',   r:72,  hi:'#CFDEEC', c:'#8FA8C0', c2:'#5A7490', kind:'elephant', face:{tiny:1}},
+      {n:'Whale', r:86,  hi:'#A4CEF2', c:'#4A88C8', c2:'#28568C', kind:'whale',    face:{asym:1}},
+      {n:'Dragon', r:100, hi:'#FFE9A0', c:'#F2B93D', c2:'#C9701A', kind:'dragon',   face:{}},
     ],
   },
   cosmic: {
-    label:'一罐宇宙', dark:true,
+    label:'Cosmic Jar', dark:true,
     tiers: [
-      {n:'星尘', r:15,  hi:'#FFFFFF', c:'#C8C2FF', c2:'#8E85E8', kind:'dust'},
-      {n:'陨石', r:20,  hi:'#C9B49A', c:'#9A7E5F', c2:'#6B5540', kind:'rock'},
-      {n:'彗星', r:26,  hi:'#E8FBFF', c:'#8ED8F5', c2:'#4A9ED9', kind:'comet'},
-      {n:'月球', r:33,  hi:'#F5F2E8', c:'#CFC9B8', c2:'#96907E', kind:'moon'},
-      {n:'火星', r:41,  hi:'#FFB894', c:'#E86A3C', c2:'#B03A1A', kind:'mars'},
-      {n:'地球', r:50,  hi:'#AEE8FF', c:'#4A9EE8', c2:'#1A5AB0', kind:'earth'},
-      {n:'木星', r:60,  hi:'#FFE3B8', c:'#E8A05C', c2:'#B06A2E', kind:'jupiter'},
-      {n:'土星', r:72,  hi:'#FFEDC2', c:'#EDC578', c2:'#C29140', kind:'saturn'},
-      {n:'太阳', r:86,  hi:'#FFF8C2', c:'#FFC93D', c2:'#F07A1A', kind:'sun'},
-      {n:'黑洞', r:100, hi:'#6E5AE8', c:'#2A2050', c2:'#0A081A', kind:'hole'},
+      {n:'Stardust', r:15,  hi:'#FFFFFF', c:'#C8C2FF', c2:'#8E85E8', kind:'dust'},
+      {n:'Meteor', r:20,  hi:'#C9B49A', c:'#9A7E5F', c2:'#6B5540', kind:'rock'},
+      {n:'Comet', r:26,  hi:'#E8FBFF', c:'#8ED8F5', c2:'#4A9ED9', kind:'comet'},
+      {n:'Moon', r:33,  hi:'#F5F2E8', c:'#CFC9B8', c2:'#96907E', kind:'moon'},
+      {n:'Mars', r:41,  hi:'#FFB894', c:'#E86A3C', c2:'#B03A1A', kind:'mars'},
+      {n:'Earth', r:50,  hi:'#AEE8FF', c:'#4A9EE8', c2:'#1A5AB0', kind:'earth'},
+      {n:'Jupiter', r:60,  hi:'#FFE3B8', c:'#E8A05C', c2:'#B06A2E', kind:'jupiter'},
+      {n:'Saturn', r:72,  hi:'#FFEDC2', c:'#EDC578', c2:'#C29140', kind:'saturn'},
+      {n:'Sun', r:86,  hi:'#FFF8C2', c:'#FFC93D', c2:'#F07A1A', kind:'sun'},
+      {n:'Black Hole', r:100, hi:'#6E5AE8', c:'#2A2050', c2:'#0A081A', kind:'hole'},
     ],
   },
 };
@@ -311,7 +311,7 @@ const NOTES = [262,294,330,392,440,523,587,659,784,880];
 
 /* ================= 画布 ================= */
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
-/* 世界尺寸固定 390×640:所有玩家的罐子物理完全一致(公平),显示按窗口等比缩放 */
+/* 世界尺寸固定 390×640:所有Player的罐子物理完全一致(公平),显示按窗口等比缩放 */
 const W = 390, H = 640, dpr = Math.min(2, window.devicePixelRatio||1);
 cv.width = W*dpr; cv.height = H*dpr;
 function fit(){
@@ -339,21 +339,21 @@ let aimX = W/2, canDrop = true, dropCooldown = 0, gameOver = false;
 let shake = 0, flash = 0, slowUntil = 0, comboN = 0, comboT = 0, overTimer = 0;
 let pointer = {x:W/2, y:H/2};
 let maxTierSeen = 0, soundOn = true;
-let fever = 0, feverOn = false, riserDone = false;      // fever = 罐灵能量(唯一特殊资源)
+let fever = 0, feverOn = false, riserDone = false;      // fever = JAR SPIRIT(唯一特殊资源)
 let flowMult = 1, lastMergeAt = 0, chainCount = 0;      // 流动倍率(唯一即时奖励)
 let tilt = {active:false, x:0, until:0}; let tiltVis = 0;
-let dragonPhase = null;                                  // 神龙画线终局
+let dragonPhase = null;                                  // Dragon画线终局
 let dailyTries = 3, failReason = '';
-let vs = null;   // 双人对决:{phase:1|2, p1, p2}
+let vs = null;   // 2P Versus:{phase:1|2, p1, p2}
 /* 对话气泡:动物会吐槽 */
 let bubbles = [], lastBubbleAt = 0;
 const LINES = {
-  pressed: ['谁在上面?!','挤死了…','让让!','我不是垫子','喘不上气了'],
-  danger:  ['顶不住了!','要满了要满了!','别再丢了!','完了完了'],
-  chew:    ['别啃我!','疼疼疼疼','走开啦!','救、救命'],
-  idle:    ['今天天气不错','别盯着我看','下一个是谁?','我饿了','想合成了','困了…'],
-  kill:    ['别来沾边!','拿下!','哼,小意思'],
-  over:    ['我先撤了…','下次一定赢','都怪上面那个'],
+  pressed: ['WHO’S on top?!','So squished…','Move over!','I’m not a cushion','Can’t breathe'],
+  danger:  ['Can’t hold on!','It’s filling up!!','Stop dropping!','We’re doomed'],
+  chew:    ['Stop chewing me!','Ow ow ow ow','Go away!','H-help!'],
+  idle:    ['Nice weather today','Stop staring at me','Who’s next?','I’m hungry','Wanna merge','Sleepy…'],
+  kill:    ['Back off!','Got ’em!','Pfft, easy'],
+  over:    ['I’m out…','Next time we win','Blame the one on top'],
 };
 function say(f, kind, force){
   const now = performance.now();
@@ -376,11 +376,11 @@ window.DailyJarArt = {
 };
 let replayBuf = [], replayLastPush = 0, replayUntil = 0, replayStart = 0;
 let paused = false, sentFF = false;
-/* 守罐模式 */
+/* Jar Defense */
 let invaders = [], projectiles = [], beams = [];
 let waveNum = 0, nextWaveAt = 0, hearts = 5, invQueue = [], lastClearedWave = 0, bestWave = 0;
 let waveStartHearts = 5, ddaAdj = 0;   // 动态难度:上波表现调节下波规模
-/* 玩家行为画像:全部本地,零隐私 */
+/* Player行为Profile: 全部本地,零隐私 */
 let prof = {d:0, at:0, tr:0, hp:0, ch:0, tc:0, tl:0, panic:0};
 let curTravel = 0, energyFullAt = 0, lastAimX = 0;
 let defSpeedBoost = 0, defExtraMosq = 0, defExtraCloud = 0;
@@ -388,14 +388,14 @@ function traits(){
   if(prof.d < 8) return null;
   const c = (v)=>Math.max(0, Math.min(100, Math.round(v)));
   return {
-    sp: c((3000 - prof.at/prof.d) / 26),          // 手速:平均出手用时
+    sp: c((3000 - prof.at/prof.d) / 26),          // SPD :平均出手用时
     de: c((prof.tr/prof.d) / 2.6),                // 沉思:落点反复调整量
-    rk: c(100 * prof.hp / prof.d),                // 冒险:高压下仍出手占比
-    pl: c(prof.ch / prof.d * 400),                // 规划:三连链密度
-    re: prof.tc ? c((9000 - prof.tl/prof.tc)/82) : 0,  // 应变:能量满→动罐延迟
+    rk: c(100 * prof.hp / prof.d),                //  RISK :高压下仍出手占比
+    pl: c(prof.ch / prof.d * 400),                //  PLAN :三连链密度
+    re: prof.tc ? c((9000 - prof.tl/prof.tc)/82) : 0,  //  REACT :能量满→动罐延迟
   };
 }
-const ARCH = [['sp','闪电手'],['de','深思者'],['rk','冒险家'],['pl','建筑师'],['re','救场王']];
+const ARCH = [['sp','Lightning Hands'],['de','Deep Thinker'],['rk','Daredevil'],['pl','Architect'],['re','Clutch Master']];
 function archetype(){
   const t = traits(); if(!t) return null;
   let bk = 'sp', bv = -1;
@@ -410,7 +410,7 @@ let mode = null;            // 'classic' | 'sprint'
 let timeLeft = 90000, lastSec = -1;
 let countdownUntil = 0;     // 3-2-1
 let started = false;
-/* 每日开局阵 / 神龙冷却 / 上一局幽灵 */
+/* 每开局阵 / Dragon冷却 / 上一局Ghost */
 let starterQueue = [], gameStartAt = 0, feverLockUntil = 0;
 let lastRun = {exists:false, samples:[], score:0}, curSamples = [], lastSampleAt = 0;
 let unlocked = new Set(), goldCount = 0;
@@ -551,16 +551,16 @@ function startBGM(){
 }
 /* ================= 动物嗓音库:每只有自己的声线 ================= */
 const VOX = [
-  {f:1150,w:'square',  d:.14,vib:34},            // 蚂蚁:高频吱
-  {f:940, w:'square',  d:.16,vib:26},            // 老鼠:吱吱
-  {f:760, w:'triangle',d:.18,vib:18},            // 兔子:啾
-  {f:540, w:'sawtooth',d:.34,vib:8, meow:1},     // 猫:喵(升降弧)
-  {f:250, w:'sawtooth',d:.12,noise:1},           // 狗:汪(短促带气声)
-  {f:200, w:'sawtooth',d:.22,grunt:1},           // 猪:哼哼(双段)
-  {f:140, w:'sawtooth',d:.5, vib:5},             // 牛:哞——
-  {f:230, w:'sawtooth',d:.4, rise:1},            // 象:啼(上扬号声)
+  {f:1150,w:'square',  d:.14,vib:34},            // Ant:高频吱
+  {f:940, w:'square',  d:.16,vib:26},            // Mouse:吱吱
+  {f:760, w:'triangle',d:.18,vib:18},            // Rabbit:啾
+  {f:540, w:'sawtooth',d:.34,vib:8, meow:1},     // Cat:喵(升降弧)
+  {f:250, w:'sawtooth',d:.12,noise:1},           // Dog:汪(短促带气声)
+  {f:200, w:'sawtooth',d:.22,grunt:1},           // Pig:哼哼(双段)
+  {f:140, w:'sawtooth',d:.5, vib:5},             // Cow:哞——
+  {f:230, w:'sawtooth',d:.4, rise:1},            // Elephant:啼(上扬号声)
   {f:180, w:'sine',    d:.7, vib:4, glide:1.6},  // 鲸:鲸歌(长滑音)
-  {f:85,  w:'sawtooth',d:.6, growl:1},           // 神龙:低吼
+  {f:85,  w:'sawtooth',d:.6, growl:1},           // Dragon:低吼
 ];
 const voxLast = new Array(10).fill(0);
 function voice(tier, mood='merge', vol=.2, delay=0){
@@ -626,13 +626,13 @@ const sfx = {
   buzzer(){ tone(160,.5,'sawtooth',.18); glide(160,80,.5,'square',.1); },
   record(){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>bell(f,.14,i*.09,.6)); },
   /* 搞笑反应包配音 */
-  /* 守罐模式配音 */
+  /* Jar Defense配音 */
   wave(){ tone(196,.3,'sawtooth',.12); tone(155,.4,'sawtooth',.10,.15); },       // 警报号角
   boss(){ tone(98,.55,'sawtooth',.16); tone(78,.7,'sawtooth',.14,.3); thud(45,.4,.4); },  // 大家伙登场
   atk(t){ tone(500+t*60,.05,'square',.06); },                                    // 出手
   kill(){ tone(880,.06,'square',.08); bell(1318,.08,.03,.3,.3); },               // 击杀
   degrade(){ glide(400,200,.25,'triangle',.14); },                               // 被啃降级
-  steal(){ wee(500,120,.5,.14); tone(180,.3,'sawtooth',.12,.2); },               // 罐心被偷
+  steal(){ wee(500,120,.5,.14); tone(180,.3,'sawtooth',.12,.2); },               // Hearts被偷
   hmph(){ tone(200,.08,'triangle',.10); glide(180,110,.15,'triangle',.08); },   // 被压久了:不耐烦的哼
   yawn(){ wee(300,150,.7,.10); },                                                // 打哈欠
   hum(){ [523,659,784].forEach((f,i)=>bell(f,.06,i*.18,.4,.6)); },               // 哼歌
@@ -698,17 +698,17 @@ function doMerges(){
     comboN = (now - comboT < 1300) ? comboN+1 : 1; comboT = now;
     /* 流动倍率:唯一的即时奖励,可读可解释 */
     chainCount = (now - lastMergeAt < 3000) ? chainCount+1 : 1;
-    if(chainCount === 3) prof.ch++;   // 画像:规划出的三连
+    if(chainCount === 3) prof.ch++;   // Profile:  PLAN 出的三连
     if(now - lastMergeAt < 3000) flowMult = Math.min(3, flowMult + .5);
     lastMergeAt = now;
     if(goldHit) flowMult = 3;
     const gain = Math.round(PTS[nt] * flowMult);
     score += gain; setScore();
-    pops.push({x:mx, y:my-TIERS[nt].r-8, txt:'+'+gain+(goldHit?' 金色兑现!':''), t:now, big:nt>=7||goldHit});
+    pops.push({x:mx, y:my-TIERS[nt].r-8, txt:'+'+gain+(goldHit?' GOLD cashed!':''), t:now, big:nt>=7||goldHit});
     if(goldHit){ goldCount++; sfx.gold(); burst(mx,my,'#FFD24D',TIERS[nt].r*1.2); flash=Math.max(flash,.3); }
     /* 金色动物=技术奖励:五连合成打出来的,不是系统送的 */
     if(chainCount === 5){ nextGold = true; drawNext(); sfx.gold();
-      banner('五连合成!金色动物:你打出来的'); }
+      banner('5-CHAIN! Golden animal: you EARNED it'); }
     /* 冲击波:推开邻居,大家开心 */
     for(const f of fruits){
       if(f===nb || f.plugin.dead) continue;
@@ -721,39 +721,39 @@ function doMerges(){
     /* 冲刺模式加时间 */
     if(mode==='sprint'||mode==='vs'){ const add = Math.min(3000, 300+nt*280) + (goldHit?2000:0);
       timeLeft += add; pops.push({x:mx, y:my-TIERS[nt].r-34, txt:'+'+(add/1000).toFixed(1)+'s', t:now, time:true}); }
-    /* 罐灵能量:攒满可亲手动罐(危险线附近合成充得更快) */
+    /* JAR SPIRIT:攒满可亲手动罐(危险线附近合成充得更快) */
     if(fever < 1){
       const nearLine = my < DANGER_Y + 140 ? .05 : 0;
       const was = fever;
       fever = Math.min(1, fever + .07 + nt*.013 + nearLine + (goldHit?.12:0));
       if(fever >= .85 && !riserDone){ riserDone = true; sfx.riser(); }
       if(was < 1 && fever >= 1){ sfx.fever(); energyFullAt = now;
-        banner('罐灵能量满!按住能量条,亲手动罐'); }
+        banner('Jar Spirit FULL! Hold the bar & tilt'); }
     }
     if(score >= milestone){
-      banner('突破 '+milestone+' 分!奖励幸运星'); milestone = Math.round(milestone*2.5);
+      banner('Milestone '+milestone+' pts! Lucky Star reward'); milestone = Math.round(milestone*2.5);
       nextGold = true; drawNext(); sfx.big(); burst(W/2, H*.3, '#FFD24D', 70);
     }
-    if(comboN>=3) banner('连锁 ×'+comboN+'!');
+    if(comboN>=3) banner('Chain ×'+comboN+'!');
     burst(mx, my, TIERS[tier].c, TIERS[tier].r);
     shake = Math.min(1.4, shake + .25 + nt*.09);
     sfx.merge(nt, comboN);
     voice(nt, 'merge', .24, .09);   // 新生动物用自己的嗓音报到(错开铃音)
     if(nt > maxTierSeen){ maxTierSeen = nt; litChain(); }
     if(nt >= 7){ flash = Math.max(flash,.55); slowUntil = now + 420; sfx.big(); }
-    if(nt === 9){ /* 终局形态:玩家亲手画路,而不是系统自动播放 */
+    if(nt === 9){ /* 终局形态:Player亲手画路,而不是系统自动播放 */
       nb.plugin.hole = { until: 0 };
       Body.setStatic(nb, true);
       dragonPhase = { body: nb, path: [], budget: 900, seg: 0, segT: 0,
         state: 'draw', until: now + 6000, eaten: 0, drawing: false };
-      banner(SKIN==='animal' ? '神龙听令:画一条吞噬之路!' : '黑洞驯服:画一条吞噬轨道!');
+      banner(SKIN==='animal' ? 'Dragon awaits: DRAW its feeding path!' : 'Black hole tamed: draw its orbit!');
       shake = 1.5; sfx.big();
     }
     nb.plugin.squash = .9; nb.plugin.squashT = now;
   }
 }
 
-/* ================= 神龙终局:玩家画线,亲手引导 ================= */
+/* ================= Dragon终局:Player画线,亲手引导 ================= */
 function startDragonFly(now){
   const d = dragonPhase; if(!d || d.state !== 'draw') return;
   if(d.path.length < 2){ /* 没画:默认绕自身一小圈 */
@@ -772,7 +772,7 @@ function updateDragon(now, dt){
     if(now > d.until || (d.path.length > 1 && d.budget <= 0 && !d.drawing)) startDragonFly(now);
     return;
   }
-  /* fly:沿玩家画的路飞行 */
+  /* fly:沿Player画的路飞行 */
   let remain = .7 * dt;             // 700px/s
   while(remain > 0 && d.seg < d.path.length-1){
     const a = d.path[d.seg], c = d.path[d.seg+1];
@@ -785,7 +785,7 @@ function updateDragon(now, dt){
   const c = d.path[Math.min(d.seg+1, d.path.length-1)];
   const px2 = a.x + (c.x-a.x)*d.segT, py2 = a.y + (c.y-a.y)*d.segT;
   Body.setPosition(b, {x:px2, y:py2});
-  /* 神龙顺路吃入侵者 */
+  /* Dragon顺路吃入侵者 */
   for(let i=invaders.length-1;i>=0;i--){
     const v = invaders[i];
     if(Math.hypot(v.x-px2, v.y-py2) < b.circleRadius*.75){
@@ -813,31 +813,31 @@ function updateDragon(now, dt){
     burst(b.position.x, b.position.y, '#FFD24D', 90);
     burst(b.position.x, b.position.y, '#B78BFF', 70);
     flash = .7; shake = 1.6; sfx.nova();
-    banner((SKIN==='animal'?'神龙':'黑洞')+'沿你的路吞了 '+d.eaten+' 只!+'+bonus);
-    if(d.eaten >= 3) bubbles.push({x:b.position.x, y:Math.max(70,b.position.y-30), txt:'嗝——', t0:now, dur:1600});
+    banner((SKIN==='animal'?'Dragon':'Black Hole')+' ate '+d.eaten+' along your path! +'+bonus);
+    if(d.eaten >= 3) bubbles.push({x:b.position.x, y:Math.max(70,b.position.y-30), txt:'Burp~', t0:now, dur:1600});
     b.plugin.dead = true; World.remove(engine.world, b);
     fruits = fruits.filter(x=>x!==b);
     dragonPhase = null;
   }
 }
 
-/* ================= 守罐模式:波次入侵与自动反击 ================= */
+/* ================= Jar Defense:波 tries left today入侵与自动反击 ================= */
 function updateHearts(){
   document.getElementById('hearts').textContent = '❤️'.repeat(Math.max(0,hearts)) + '🖤'.repeat(Math.max(0,5-hearts));
 }
 function updateDefend(now, dt){
   if(mode!=='defend' || !started || gameOver) return;
-  /* 发波(含 BOSS 波与动态难度调节) */
+  /* 发波(含 BOSS waves与动态难度调节) */
   if(now > nextWaveAt){
     waveNum++; waveStartHearts = hearts;
     if(waveNum % 5 === 0){ /* 保底高潮:大王乌云 */
-      banner('第 '+waveNum+' 波:大家伙来了!!'); sfx.boss(); shake = Math.max(shake, 1.2);
+      banner('Wave '+waveNum+' waves:THE BIG ONE IS HERE!!'); sfx.boss(); shake = Math.max(shake, 1.2);
       invQueue.push({at: now + 800, type: 3});
       const n = Math.min(8, 2 + waveNum);
       for(let i=0;i<n;i++) invQueue.push({at: now + 1600 + i*700, type: 1});
     } else {
       const n = Math.max(3, Math.min(13, 2 + waveNum*2 + ddaAdj + defExtraMosq));
-      banner('第 '+waveNum+' 波来袭!×'+n); sfx.wave(); shake = Math.max(shake,.5);
+      banner('Wave '+waveNum+' incoming! ×'+n); sfx.wave(); shake = Math.max(shake,.5);
       for(let i=0;i<n;i++) invQueue.push({at: now + i*650,
         type: (waveNum>=3 && i%4===3) ? 2 : 1});
       if(defExtraCloud && waveNum>=2) invQueue.push({at: now + n*650, type: 2});
@@ -912,15 +912,15 @@ function updateDefend(now, dt){
         const f = v.target, tier = f.plugin.tier, pos = {x:f.position.x, y:f.position.y};
         f.plugin.dead = true; World.remove(engine.world, f);
         fruits = fruits.filter(x=>x!==f);
-        if(tier === 0){ /* 偷走蚂蚁,扣罐心 */
+        if(tier === 0){ /* 偷走Ant,扣Hearts */
           hearts--; updateHearts(); sfx.steal(); shake = Math.max(shake,.8);
           pops.push({x:pos.x, y:pos.y, txt:'-1❤️', t:now, big:true});
           v.state = 'flee'; v.carry = true; v.target = null;
-          if(hearts <= 0){ endGame('罐心被偷光了!'); return; }
+          if(hearts <= 0){ endGame('All hearts stolen!'); return; }
         } else { /* 啃降一级 */
           const nb = makeFruit(pos.x, pos.y, tier-1, true);
           nb.plugin.squash = .8; nb.plugin.squashT = now;
-          pops.push({x:pos.x, y:pos.y - nb.circleRadius - 10, txt:TIERS[tier].n+'被啃成'+TIERS[tier-1].n+'!', t:now});
+          pops.push({x:pos.x, y:pos.y - nb.circleRadius - 10, txt:TIERS[tier].n+' got chewed into '+TIERS[tier-1].n+'!', t:now});
           sfx.degrade(); voice(tier-1, 'hurt', .14); burst(pos.x, pos.y, '#8C6CFF', 30);
           v.target = nb;  v.state = 'seek';
         }
@@ -941,7 +941,7 @@ function updateDefend(now, dt){
     p.atkAt = now + Math.max(1100, 2600 - p.tier*170);
     const dmg = (1 + p.tier*.6) * (p.gold?2:1);
     p.squash = Math.max(p.squash,.45); p.squashT = now;  // 出手小动作
-    voice(p.tier, 'attack', .13);   // 各有各的发力声:狗汪、牛哞、象啼
+    voice(p.tier, 'attack', .13);   // 各有各的发力声:Dog汪、Cow哞、Elephant啼
     if(p.tier >= 7){ /* 高阶:即时光束(水柱/龙息) */
       beams.push({x1:f.position.x, y1:f.position.y - f.circleRadius*.4, inv:tgt, t:1, tier:p.tier});
       hitInvader(tgt, dmg, now);
@@ -959,12 +959,12 @@ function updateDefend(now, dt){
     if(d < Math.max(10, b.inv.r)){ hitInvader(b.inv, b.dmg, now); projectiles.splice(i,1); continue; }
     b.x += dx/d*sp; b.y += dy/d*sp;
   }
-  /* 波次清空奖励 */
+  /* waves tries left today清空奖励 */
   if(waveNum > lastClearedWave && !invQueue.length && !invaders.some(v=>v.state!=='flee')){
     lastClearedWave = waveNum;
     const bonus = waveNum * 15;
     score += bonus; setScore();
-    banner('第 '+waveNum+' 波守住了!+'+bonus); sfx.big();
+    banner('Wave '+waveNum+' defended! +'+bonus); sfx.big();
     fruits.forEach(f=>{ f.plugin.happyUntil = now + 1200; });
     /* 动态难度:上波丢了心→下波减员+多喘3秒;无伤速通→下波加员 */
     const lost = waveStartHearts - hearts;
@@ -980,7 +980,7 @@ function hitInvader(v, dmg, now){
     pops.push({x:v.x, y:v.y, txt:'+'+gain, t:now, big:v.type===3});
     burst(v.x, v.y, v.type===2?'#8B8FD9':v.type===3?'#FFD24D':'#B5AEC2', v.r*1.5);
     if(v.type===3){ burst(v.x, v.y, '#8C6CFF', 60); flash = Math.max(flash,.5);
-      shake = Math.max(shake, 1.2); sfx.nova(); banner('大王乌云被击退!+80');
+      shake = Math.max(shake, 1.2); sfx.nova(); banner('Storm King repelled! +80');
       fever = Math.min(1, fever + .3); }
     else { sfx.kill(); fever = Math.min(1, fever + .03);
       if(rngv()<.3){ let nf=null,bd=1e9;
@@ -1076,7 +1076,7 @@ cv.addEventListener('pointerup', e=>{
   if(!inputOK() || !canDrop) return;
   const p = px(e); aimX = clampAim(p.x); doDrop();
 });
-/* 仁慈系统:仅自由练习生效——罐子快满时倾向给小棋子(今日挑战/对决保持纯种子公平) */
+/* 仁慈系统:仅Free Play生效——罐子快满时倾向给小棋子(Daily Run/对决保持纯种子公平) */
 function boardPressure(){
   let minTop = FLOOR;
   for(const f of fruits){ if(f.plugin.dead||f.plugin.hole||f.speed>2) continue;
@@ -1108,7 +1108,7 @@ function setScore(){
   const el = document.getElementById('score');
   el.textContent = score;
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
-  if(score>best){ best = score; document.getElementById('best').textContent = '最高 '+best; }
+  if(score>best){ best = score; document.getElementById('best').textContent = 'Best '+best; }
 }
 function banner(txt){
   const cb = document.getElementById('combo');
@@ -1117,18 +1117,18 @@ function banner(txt){
 }
 document.getElementById('mute').onclick = function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; };
 
-/* ================= 动罐:玩家亲手的物理干预 ================= */
+/* ================= 动罐:Player亲手的物理干预 ================= */
 const fRowEl = document.getElementById('feverRow');
 fRowEl.addEventListener('pointerdown', e=>{
   audio();
   if(fever < 1 || !started || gameOver || dragonPhase || tilt.active) return;
   tilt.active = true; tilt.until = performance.now()+3000; tilt.x = 0;
-  /* 画像:动罐反应速度 + 是否濒死才动(救场型) */
+  /* Profile: 动罐反应速度 + 是否濒死才动(救场型) */
   prof.tc++; prof.tl += Math.min(15000, performance.now() - energyFullAt);
   if(overTimer > 0) prof.panic++;
   document.body.classList.add('fever');
   try{ fRowEl.setPointerCapture(e.pointerId); }catch(_){}
-  banner('左右拖动:亲手动罐!'); sfx.count(true);
+  banner('Drag left/right — tilt it yourself!'); sfx.count(true);
 });
 fRowEl.addEventListener('pointermove', e=>{
   if(!tilt.active) return;
@@ -1158,7 +1158,7 @@ function litChain(){ [...chainEl.children].forEach((d,i)=> d.classList.toggle('l
 buildChain();
 document.body.classList.toggle('skin-animal', !SKINS[SKIN].dark);
 
-/* 皮肤切换:中途也能切,物理不受影响 */
+/* 皮肤Skin: 中途也能切,物理不受影响 */
 function applySkin(name){
   SKIN = name; TIERS = SKINS[name].tiers;
   document.body.classList.toggle('skin-animal', !SKINS[name].dark);
@@ -1166,14 +1166,14 @@ function applySkin(name){
 }
 document.getElementById('skinBtn').onclick = ()=>{
   applySkin(SKIN==='animal' ? 'cosmic' : 'animal');
-  banner(SKIN==='animal' ? '切换:圆滚滚动物' : '切换:一罐宇宙');
+  banner(SKIN==='animal' ? 'Skin: Chubby Animals' : 'Skin: Cosmic Jar');
 };
 /* 🎭 演示模式:全场轮流表演一遍 */
 document.getElementById('demoBtn').onclick = ()=>{
   audio();
   const alive = fruits.filter(f=>!f.plugin.dead);
-  if(!alive.length){ banner('先丢几个进去再看表演!'); return; }
-  banner('小剧场开演!');
+  if(!alive.length){ banner('Drop a few animals first!'); return; }
+  banner('Showtime!');
   const nw = performance.now();
   alive.slice(0,8).forEach((f,i)=>{
     setTimeout(()=>{
@@ -1217,8 +1217,8 @@ function buildDex(){
   });
   const a = archetype();
   document.getElementById('dexFoot').textContent =
-    '已解锁 '+unlocked.size+'/10 · ⭐ 金色合成 ×'+goldCount +
-    (a ? ' · 画像:'+a.name : ' · 画像:数据积累中');
+    'Unlocked '+unlocked.size+'/10 · ⭐ Golden merges ×'+goldCount +
+    (a ? ' · Profile: '+a.name : ' · Profile: gathering data');
 }
 
 /* ================= 角色绘制 ================= */
@@ -1288,7 +1288,7 @@ function drawFruitShape(g, tier, r, opt={}){
       for(const s of [-1,1]){ g.fillStyle = t.c2;
         g.save(); g.translate(s*r*.78,-r*.35); g.rotate(s*.5 + Math.sin(now/400+seed)*.06);
         g.beginPath(); g.ellipse(0,r*.25,r*.24,r*.5,0,0,Math.PI*2); g.fill(); g.restore(); } }
-    if(kind==='cow'){ /* 牛角+小耳 */
+    if(kind==='cow'){ /* Cow角+小耳 */
       for(const s of [-1,1]){
         g.strokeStyle = '#D9C49A'; g.lineWidth = r*.14; g.lineCap='round';
         g.beginPath(); g.moveTo(s*r*.5,-r*.8); g.quadraticCurveTo(s*r*.85,-r*1.15,s*r*.6,-r*1.3); g.stroke();
@@ -1310,7 +1310,7 @@ function drawFruitShape(g, tier, r, opt={}){
         g.beginPath(); g.ellipse(Math.cos(a)*r*.95, Math.sin(a)*r*.95*-1, r*.18, r*.30, a+Math.PI/2, 0, Math.PI*2); g.fill(); } }
   }
 
-  /* 太阳光晕 */
+  /* Sun光晕 */
   if(kind==='sun' && !gold){
     g.save(); g.rotate(now/4000 % (Math.PI*2));
     for(let i=0;i<12;i++){
@@ -1320,7 +1320,7 @@ function drawFruitShape(g, tier, r, opt={}){
     }
     g.restore();
   }
-  /* 黑洞吸积盘 */
+  /* Black Hole吸积盘 */
   if(kind==='hole' && !gold){
     g.save(); g.rotate(now/900 % (Math.PI*2));
     for(const [rr,col,lw] of [[1.35,'rgba(255,157,92,.85)',.14],[1.12,'rgba(183,139,255,.8)',.10]]){
@@ -1331,7 +1331,7 @@ function drawFruitShape(g, tier, r, opt={}){
     g.setLineDash([]);
     g.restore();
   }
-  /* 土星环(后半) */
+  /* Saturn环(后半) */
   if(kind==='saturn' && !gold){
     g.save(); g.rotate(-.35);
     g.strokeStyle = 'rgba(230,200,140,.9)'; g.lineWidth = r*.22;
@@ -1344,7 +1344,7 @@ function drawFruitShape(g, tier, r, opt={}){
   if(gold){ grad.addColorStop(0,'#FFF6C8'); grad.addColorStop(.55,'#FFD24D'); grad.addColorStop(1,'#E8960A'); }
   else { grad.addColorStop(0,t.hi); grad.addColorStop(.55,t.c); grad.addColorStop(1,t.c2); }
   bodyPath(g, r, seed, wobbly); g.fillStyle = grad; g.fill();
-  /* 贴纸感三件套 ①赛璐璐暗部:右下月牙阴影 */
+  /* 贴纸感三件套 ①赛璐璐暗部:右下/牙阴影 */
   g.save(); bodyPath(g, r, seed, wobbly); g.clip();
   g.beginPath(); g.arc(r*.32, r*.38, r*1.04, 0, Math.PI*2);
   g.fillStyle = 'rgba(58,36,49,.10)'; g.fill();
@@ -1447,7 +1447,7 @@ function drawFruitShape(g, tier, r, opt={}){
     g.beginPath(); g.ellipse(-r*.34,-r*.42,r*.30,r*.16,0,0,Math.PI*2);
     g.fillStyle='rgba(255,255,255,.65)'; g.fill(); g.restore();
   }
-  /* 土星环(前半) */
+  /* Saturn环(前半) */
   if(kind==='saturn' && !gold){
     g.save(); g.rotate(-.35);
     g.strokeStyle='rgba(245,220,160,.95)'; g.lineWidth=r*.22;
@@ -1530,7 +1530,7 @@ function drawFruitShape(g, tier, r, opt={}){
   else if(happy){ g.beginPath(); g.arc(0,r*.16,r*.20,.25,Math.PI-.25); g.stroke();
     g.fillStyle=dark?'#C9CFFF':'#4A2440';
     g.beginPath(); g.arc(0,r*.20,r*.14,0,Math.PI); g.fill(); }
-  else if(dark){ /* 黑洞:狡黠的笑 */
+  else if(dark){ /* Black Hole:狡黠的笑 */
     g.beginPath(); g.arc(0,r*.14,r*.22,.15,Math.PI-.15); g.stroke();
   }
   else { g.beginPath(); g.arc(0,r*.18,r*.16,.3,Math.PI-.3); g.stroke(); }
@@ -1551,7 +1551,7 @@ function drawFruitShape(g, tier, r, opt={}){
     g.fillStyle='#F27A9E';
     g.beginPath(); g.ellipse(0, r*.10, r*.08, r*.14, 0, 0, Math.PI*2); g.fill(); g.restore();
   }
-  if(kind==='pig'){ /* 猪鼻子盖在嘴上 */
+  if(kind==='pig'){ /* Pig鼻子盖在嘴上 */
     g.fillStyle='#E8809C';
     g.beginPath(); g.ellipse(0, r*.16, r*.24, r*.17, 0, 0, Math.PI*2); g.fill();
     g.fillStyle='#B04868';
@@ -1642,7 +1642,7 @@ function loop(){
     if(replayBuf.length > 45) replayBuf.shift();
   }
 
-  /* 每日开局阵投放 */
+  /* 每开局阵投放 */
   while(starterQueue.length && now > starterQueue[0].at && started && !gameOver){
     const it = starterQueue.shift();
     makeFruit(it.x, DROP_Y+8, it.tier, true);
@@ -1659,7 +1659,7 @@ function loop(){
       if(el > (lastRun.samples.length ? lastRun.samples[lastRun.samples.length-1].t : 0)) gs = lastRun.score;
       const d = score - gs;
       const gEl = document.getElementById('ghost');
-      gEl.textContent = (mode==='vs'?'玩家1 ':'幽灵 ')+gs+' · '+(d>=0?'领先+':'落后')+Math.abs(d);
+      gEl.textContent = (mode==='vs'?'P1 ':'Ghost ')+gs+' · '+(d>=0?'ahead +':'behind ')+Math.abs(d);
       gEl.classList.toggle('behind', d<0);
     }
   }
@@ -1673,8 +1673,8 @@ function loop(){
   document.getElementById('feverFill').style.width = (fever*100)+'%';
   fRow2.classList.toggle('full', fever>=1 && !tilt.active && started && !gameOver);
   document.getElementById('feverTxt').textContent =
-    tilt.active ? '手在罐上 · 松手回正' :
-    (fever>=1 && started && !gameOver) ? '按住我 → 左右拖动罐体' : '罐灵能量';
+    tilt.active ? 'Tilting · release to settle' :
+    (fever>=1 && started && !gameOver) ? 'HOLD ME → drag to tilt the jar' : 'JAR SPIRIT';
 
   const multEl = document.getElementById('mult');
   const multTxt = flowMult > 1.04 ? '×'+flowMult.toFixed(1) : '';
@@ -1689,10 +1689,10 @@ function loop(){
     document.getElementById('timeFill').style.width = Math.max(0,Math.min(100,timeLeft/900))+'%';
     document.getElementById('timeTxt').textContent = Math.max(0,timeLeft/1000).toFixed(1)+' s';
     if(sec!==lastSec && sec<=10 && sec>0){ lastSec=sec; sfx.tick(700+(10-sec)*50); if(navigator.vibrate&&sec<=3) navigator.vibrate(40); }
-    if(timeLeft<=0){ sfx.buzzer(); endGame('时间到!'); }
+    if(timeLeft<=0){ sfx.buzzer(); endGame('Time’s up!'); }
   }
 
-  /* 出手倒计时:只在90秒对决存在(休闲模式不催) */
+  /* 出手倒计时:只在90s Duel存在(休闲模式不催) */
   if((mode==='sprint'||mode==='vs') && started && !gameOver && canDrop && now>countdownUntil && !dragonPhase){
     const at = (now-readyAt)/AIM_LIMIT;
     if(at>=1) doDrop();
@@ -1700,7 +1700,7 @@ function loop(){
       if(sec!==lastTick){ lastTick=sec; sfx.tick(); } }
   }
 
-  /* 压力检测(翻白眼)+ 日常小剧场 */
+  /* 压力检测(翻白眼)+ 常小剧场 */
   if(started && !gameOver){
     for(const f of fruits){
       const p = f.plugin; let pressed = false;
@@ -1744,7 +1744,7 @@ function loop(){
       if(age>500 && f.position.y < DANGER_Y){ danger=true; break; }
     }
     overTimer = danger ? overTimer+dt : Math.max(0, overTimer-dt*.5);
-    if(overTimer>1500) endGame(SKIN==='animal' ? '罐子装不下了!' : '宇宙装不下了!');
+    if(overTimer>1500) endGame(SKIN==='animal' ? 'The jar overflowed!' : 'The cosmos overflowed!');
     if(overTimer>0 && now>nextBeat){ sfx.beat(); nextBeat=now+500; if(navigator.vibrate) navigator.vibrate(30); }
   }
 
@@ -1854,12 +1854,12 @@ function draw(now, ts){
         const clouds = nw>=3 ? Math.floor(n/4) : 0;
         ctx.font='900 15px sans-serif'; ctx.textAlign='center';
         ctx.fillStyle='rgba(255,120,140,'+(.6+.4*Math.sin(now/150))+')';
-        ctx.fillText('第 '+nw+' 波 '+sec+'s:蚊虫×'+(n-clouds)+(clouds?' 乌云×'+clouds:''), W/2, DANGER_Y-10);
+        ctx.fillText('Wave '+nw+' waves '+sec+'s:bugs ×'+(n-clouds)+(clouds?'  clouds ×'+clouds:''), W/2, DANGER_Y-10);
       }
     }
   }
 
-  /* 神龙路径 */
+  /* Dragon路径 */
   if(dragonPhase){
     const d = dragonPhase;
     if(d.path.length > 1){
@@ -1871,7 +1871,7 @@ function draw(now, ts){
     }
     if(d.state === 'draw'){
       ctx.font='900 16px sans-serif'; ctx.textAlign='center';
-      const txt = '画出吞噬路线!墨量 '+Math.max(0, Math.round(d.budget));
+      const txt = 'Draw the path! Ink '+Math.max(0, Math.round(d.budget));
       ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=4; ctx.strokeText(txt, W/2, 42);
       ctx.fillStyle='#FFD24D'; ctx.fillText(txt, W/2, 42);
     }
@@ -1911,7 +1911,7 @@ function draw(now, ts){
       ctx.fillStyle = TIERS[p.tier].c;
       ctx.beginPath(); ctx.ellipse(f.position.x, f.position.y-vy*1.8, r*.8, r*1.1, 0, 0, Math.PI*2); ctx.fill();
       ctx.restore(); }
-    /* 彗星尾巴 */
+    /* Comet尾巴 */
     if(p.tier===2 && f.speed>1.5){
       const a = Math.atan2(f.velocity.y, f.velocity.x)+Math.PI;
       const tg = ctx.createLinearGradient(f.position.x, f.position.y,
@@ -1926,7 +1926,7 @@ function draw(now, ts){
     }
     const br = Math.sin(now/800+p.seed)*.012;
     const sweat = overTimer>0 && f.position.y-r < DANGER_Y+80;
-    /* 注视目标优先级:神龙 > 动罐方向 > 附近同类(潜在合成提示)> 手指 */
+    /* 注视目标优先级:Dragon > 动罐方向 > 附近同类(潜在合成提示)> 手指 */
     let look = null;
     if(dragonPhase) look = dragonPhase.body.position;
     else if(tilt.active) look = {x: f.position.x + tilt.x*220, y: f.position.y - 30};
@@ -1992,7 +1992,7 @@ function draw(now, ts){
     if(top2.length) say(top2[(rngv()*top2.length)|0], 'danger');
   }
 
-  /* 分数飘字 */
+  /* pts数飘字 */
   ctx.textAlign='center';
   for(let i=pops.length-1;i>=0;i--){
     const q = pops[i]; const k = (now-q.t)/900;
@@ -2047,7 +2047,7 @@ let rv = mulberry32(99); function rngv(){ return rv(); }
 function startGame(m){
   mode = m; started = true;
   document.body.classList.add('playing');
-  /* 随机公平:今日挑战/对决用每日种子;双人对决用独立同种子;自由练习每局新种子 */
+  /* 随机公平:Daily Run/对决用每种子;2P Versus用独立同种子;Free Play每局新种子 */
   rng = (m==='free') ? mulberry32((Date.now() & 0xffffff) ^ 0x9e37)
       : (m==='vs') ? mulberry32(seedStr ^ 0x777)
       : mulberry32(seedStr);
@@ -2059,7 +2059,7 @@ function startGame(m){
   if(timed){ timeLeft = 90000; lastSec = -1;
     countdownUntil = performance.now()+3000;
     sfx.count(); setTimeout(()=>sfx.count(),1000); setTimeout(()=>sfx.count(),2000); setTimeout(()=>sfx.count(true),3000);
-    if(m==='vs' && vs) setTimeout(()=>banner('🥊 玩家 '+vs.phase+' 上场!'), 100);
+    if(m==='vs' && vs) setTimeout(()=>banner('🥊 Player '+vs.phase+' — GO!'), 100);
   } else countdownUntil = 0;
   document.getElementById('heartRow').classList.toggle('on', m==='defend');
   if(m==='defend'){
@@ -2067,21 +2067,21 @@ function startGame(m){
     invaders = []; projectiles = []; beams = []; invQueue = [];
     nextWaveAt = performance.now() + 9000;
     updateHearts();
-    banner('守住罐子!入侵者 9 秒后到');
+    banner('Defend the jar! Invaders in 9s');
     /* 画像驱动的个性化挑战:游戏"看穿"你的打法 */
     defSpeedBoost = 0; defExtraMosq = 0; defExtraCloud = 0;
     const a = archetype();
     if(a && prof.d >= 20){
       let msg = null;
-      if(a.t.sp >= 70){ defSpeedBoost = .08; msg = '检测到闪电手:入侵者全体提速!'; }
-      else if(a.t.rk >= 60){ defExtraMosq = 1; msg = '冒险家待遇:蚊群加倍盯上你的蚂蚁'; }
-      else if(a.t.pl >= 60){ defExtraCloud = 1; msg = '建筑师是吧?乌云专程来拆塔'; }
-      else if(a.t.re >= 70){ msg = '救场王,这次看你还能不能捞回来'; }
+      if(a.t.sp >= 70){ defSpeedBoost = .08; msg = 'Lightning Hands detected: invaders speed up!'; }
+      else if(a.t.rk >= 60){ defExtraMosq = 1; msg = 'Daredevil treatment: bugs hunt your ants'; }
+      else if(a.t.pl >= 60){ defExtraCloud = 1; msg = 'An Architect? Clouds came to wreck it'; }
+      else if(a.t.re >= 70){ msg = 'Clutch Master — save this one too'; }
       if(msg) setTimeout(()=>banner(msg), 2600);
     }
   }
   readyAt = performance.now()+ (m==='sprint'?3000:0);
-  /* 每日开局阵:全球同款的开场小阵,开局即热闹 */
+  /* 每开局阵:全球同款的开场小阵,开局即热闹 */
   gameStartAt = countdownUntil || performance.now();
   const srng = mulberry32(seedStr ^ 0x5bd1e995);
   starterQueue = [];
@@ -2090,19 +2090,19 @@ function startGame(m){
       at: gameStartAt + 250 + i*230 });
   }
   curSamples = []; lastSampleAt = 0;
-  document.getElementById('ghost').textContent = lastRun.exists ? '幽灵已就位:上局 '+lastRun.score+' 分' : '';
+  document.getElementById('ghost').textContent = lastRun.exists ? 'Ghost ready: last run '+lastRun.score+' pts' : '';
 }
 function fmtDaily(){ document.getElementById('dailyLabel').textContent =
-  dailyTries>0 ? '全球同款一罐 · 今日剩 '+dailyTries+' 次' : '今日 3 次已用完 · 明天再来'; }
+  dailyTries>0 ? 'Same jar worldwide · '+dailyTries+'  tries left today' : '3 tries used · come back tomorrow'; }
 function updateMenuStats(){
   const a = archetype();
   document.getElementById('menuStats').textContent =
-    '最高 '+best+' 分 · 图鉴 '+unlocked.size+'/10' +
-    (bestWave>0 ? ' · 守到第 '+bestWave+' 波' : '') +
+    'Best '+best+' pts · Dex '+unlocked.size+'/10' +
+    (bestWave>0 ? ' · reached wave '+bestWave+' waves' : '') +
     (a ? ' · '+a.name : '');
 }
 document.getElementById('mDaily').onclick = ()=>{ audio();
-  if(dailyTries<=0){ banner('今日 3 次已用完,去自由练习吧'); return; }
+  if(dailyTries<=0){ banner('Out of tries — go practice in Free Play!'); return; }
   dailyTries--; fmtDaily(); saveAll(); startGame('daily'); };
 document.getElementById('mFree').onclick = ()=>{ audio(); startGame('free'); };
 document.getElementById('mSprint').onclick = ()=>{ audio(); startGame('sprint'); };
@@ -2114,71 +2114,71 @@ document.getElementById('mVs').onclick = ()=>{ audio();
 
 function endGame(reason){
   gameOver = true; endReason = reason; sfx.over();
-  /* 集体垮脸:依次矮下去,配合叹气声 */
+  /* 集体垮脸:依 tries left today矮下去,配合叹气声 */
   const nw = performance.now();
   fruits.forEach((f,i)=>{ f.plugin.squash = .5; f.plugin.squashT = nw + 350 + i*70; f.plugin.antic = null; });
   const alive2 = fruits.filter(f=>!f.plugin.dead);
   if(alive2.length) say(alive2[(rngv()*alive2.length)|0], 'over', true);
   for(let i=0;i<3 && fruits.length;i++){
     const f = fruits[(rngv()*fruits.length)|0];
-    pops.push({x:f.position.x, y:f.position.y - f.circleRadius - 12, txt:'唉…', t:nw + 400 + i*300});
+    pops.push({x:f.position.x, y:f.position.y - f.circleRadius - 12, txt:'Sigh…', t:nw + 400 + i*300});
   }
-  /* 就差一点 分析 */
+  /* 就差一点 pts析 */
   let maxOnBoard = 0, cnt = 0;
   for(const f of fruits){ if(!f.plugin.dead){
     if(f.plugin.tier>maxOnBoard){ maxOnBoard=f.plugin.tier; cnt=1; }
     else if(f.plugin.tier===maxOnBoard) cnt++; } }
   const topName = TIERS[9].n;
-  if(maxTierSeen>=9) nearMissMsg = SKIN==='animal' ? '你合出了神龙!今天你就是传说' : '你合出了黑洞!宇宙的尽头也不过如此';
-  else if(cnt>=2 && maxOnBoard>=6) nearMissMsg = '罐里躺着两个'+TIERS[maxOnBoard].n+',就差最后一撞!!';
-  else nearMissMsg = '距离'+topName+'只差 '+(9-maxTierSeen)+' 步,不甘心吧?';
-  /* 失败复盘:一条针对本局、可执行的原因 */
-  if(fever >= 1) failReason = '攒满的罐灵能量一次都没用,动罐本可以救回这一罐';
+  if(maxTierSeen>=9) nearMissMsg = SKIN==='animal' ? 'You made the DRAGON! Legend status' : 'You made the BLACK HOLE! The edge of the cosmos itself';
+  else if(cnt>=2 && maxOnBoard>=6) nearMissMsg = '2× '+TIERS[maxOnBoard].n+', were ONE bump away!!';
+  else nearMissMsg = ''+topName+' was only '+(9-maxTierSeen)+' steps away — so close, right?';
+  /* 失败Debrief: 一条针对本局、可执行的原因 */
+  if(fever >= 1) failReason = 'You never used your full Jar Spirit — a tilt could’ve saved this';
   else {
     let pairT = -1;
     const cntByTier = {};
     for(const f of fruits){ if(!f.plugin.dead){ cntByTier[f.plugin.tier]=(cntByTier[f.plugin.tier]||0)+1; } }
     for(let t2=8; t2>=1; t2--) if(cntByTier[t2]>=2){ pairT=t2; break; }
-    if(pairT>=1) failReason = '罐里还有两只'+TIERS[pairT].n+'没合上,先合它们就能腾出空间';
+    if(pairT>=1) failReason = '2× '+TIERS[pairT].n+' never merged — merging them = space';
     else {
       let topF = null;
       for(const f of fruits){ if(!f.plugin.dead && (!topF || f.position.y < topF.position.y)) topF = f; }
-      failReason = topF ? '顶部被'+TIERS[topF.plugin.tier].n+'封死了,下次给它留条下去的路' : '罐口被堵死了';
+      failReason = topF ? 'The top got sealed by the '+TIERS[topF.plugin.tier].n+' — leave it a way down next time' : 'The mouth got sealed';
     }
   }
   newRecord = false; // 会话内新纪录在 setScore 中已更新 best;此处对比上一局
   if(score>=best && score>0 && prevBest>0 && score>prevBest){ newRecord = true; sfx.record(); }
   prevBest = Math.max(prevBest, score);
-  /* 存档本局曲线,成为下一局的幽灵 */
+  /* 存档本局曲线,成为下一局的Ghost */
   ghostDelta = lastRun.exists ? score - lastRun.score : null;
   lastRun = {exists:true, samples:curSamples.slice(), score};
   drawShareCard();
   document.getElementById('over').classList.add('show');
   const again = document.getElementById('againBtn');
-  again.textContent = (maxTierSeen>=7 && maxTierSeen<9) ? '不服?再来' : '再来一罐';
-  /* 双人对决流程 */
+  again.textContent = (maxTierSeen>=7 && maxTierSeen<9) ? 'Rematch!' : 'One More Jar';
+  /* 2P Versus流程 */
   if(mode==='vs' && vs){
     const res = {score, maxTier:maxTierSeen, samples:curSamples.slice()};
     if(vs.phase === 1){
       vs.p1 = res;
-      lastRun = {exists:true, samples:res.samples, score:res.score};   // 玩家2 将追这条幽灵
-      endReason = '玩家1 完赛';
-      nearMissMsg = '玩家1:'+res.score+' 分 · 最高'+TIERS[res.maxTier].n;
-      failReason = '把手机交给玩家2:同一罐同顺序,超过 TA!';
-      again.textContent = '👉 玩家2 上场';
+      lastRun = {exists:true, samples:res.samples, score:res.score};   // Player2 将追这条幽灵
+      endReason = 'Player 1 done';
+      nearMissMsg = 'P1: '+res.score+' pts · best '+TIERS[res.maxTier].n;
+      failReason = 'Hand it to Player 2 — same jar, beat them!';
+      again.textContent = '👉 Player 2, GO';
     } else {
       vs.p2 = res;
       const w = res.score === vs.p1.score ? 0 : (res.score > vs.p1.score ? 2 : 1);
-      endReason = w === 0 ? '平局!' : '🏆 玩家'+w+' 获胜!';
-      nearMissMsg = '玩家1 '+vs.p1.score+'  vs  玩家2 '+res.score;
-      failReason = w === 0 ? '罕见的平局,再战一轮定胜负' : '同一罐动物,不同的手法——服不服?';
-      again.textContent = '再战一轮';
+      endReason = w === 0 ? 'DRAW!' : '🏆 Player'+w+' WINS!';
+      nearMissMsg = 'P1 '+vs.p1.score+'  vs  Player2 '+res.score;
+      failReason = w === 0 ? 'A rare draw — run it back' : 'Same jar, different hands. GG?';
+      again.textContent = 'Run It Back';
       sfx.record();
     }
     drawShareCard();
   }
   if(mode==='defend' && lastClearedWave > bestWave){ bestWave = lastClearedWave;
-    document.getElementById('defendLabel').textContent = '波次入侵 · 最高守到第 '+bestWave+' 波'; }
+    document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+' waves'; }
   PLATFORM.sendScore(score);
   saveAll();
 }
@@ -2202,9 +2202,9 @@ function drawShareCard(){
   g.strokeStyle='rgba(140,150,255,.4)'; g.lineWidth=2; round(g,36,40,SW-72,SH-80,34); g.stroke();
   g.textAlign='center';
   g.fillStyle='#fff'; g.font='900 40px sans-serif';
-  g.fillText('今日一罐 · '+SKINS[SKIN].label, SW/2, 112);
+  g.fillText('Daily Jar · '+SKINS[SKIN].label, SW/2, 112);
   g.fillStyle='#8B8FD9'; g.font='700 21px sans-serif';
-  g.fillText(dateStr+' · '+(mode==='sprint'?'90秒对决':mode==='daily'?'今日挑战':mode==='defend'?'守罐模式':mode==='vs'?'双人对决':'自由练习')+' · #'+seedStr, SW/2, 148);
+  g.fillText(dateStr+' · '+(mode==='sprint'?'90s Duel':mode==='daily'?'Daily Run':mode==='defend'?'Jar Defense':mode==='vs'?'2P Versus':'Free Play')+' · #'+seedStr, SW/2, 148);
   /* 快照 */
   let jh = 380, jw = jh*W/H;
   if(jw>290){ jw=290; jh=jw*H/W; }
@@ -2225,28 +2225,28 @@ function drawShareCard(){
   g.restore();
   g.textAlign='left';
   g.fillStyle='#8B8FD9'; g.font='700 23px sans-serif';
-  g.fillText(endReason||'本罐得分', SW/2-85, y0-6);
+  g.fillText(endReason||'Score', SW/2-85, y0-6);
   g.fillStyle='#fff'; g.font='900 68px sans-serif';
   g.fillText(String(score), SW/2-85, y0+60);
   /* 真实数据原则:没有服务器就不造假百分位 */
   g.fillStyle='#FFD24D'; g.font='800 22px sans-serif';
-  g.fillText(mode==='daily' ? '今日第 '+(3-dailyTries)+'/3 次正式挑战'
-    : mode==='vs' ? (vs && vs.phase===2 && vs.p2 ? '双人对决 · 终局' : '双人对决 · 玩家'+(vs?vs.phase:1))
-    : mode==='sprint' ? '90秒对决战绩'
-    : mode==='defend' ? '守住了 '+lastClearedWave+' 波入侵'
-    : '自由练习', SW/2-85, y0+96);
+  g.fillText(mode==='daily' ? 'Daily attempt '+(3-dailyTries)+'/3'
+    : mode==='vs' ? (vs && vs.phase===2 && vs.p2 ? '2P Versus · FINAL' : '2P Versus · P'+(vs?vs.phase:1))
+    : mode==='sprint' ? '90s Duel result'
+    : mode==='defend' ? 'Defended '+lastClearedWave+' waves'
+    : 'Free Play', SW/2-85, y0+96);
   if(newRecord){ g.fillStyle='#44E0A0'; g.font='900 22px sans-serif';
-    g.fillText('🏆 新纪录!', SW/2-85, y0+130); }
+    g.fillText('🏆 NEW RECORD!', SW/2-85, y0+130); }
   else if(ghostDelta!==null){ g.fillStyle = ghostDelta>=0 ? '#44E0A0' : '#F27A7A'; g.font='900 20px sans-serif';
-    g.fillText((ghostDelta>=0?'比上局 +':'比上局 -')+Math.abs(ghostDelta), SW/2-85, y0+130); }
+    g.fillText((ghostDelta>=0?'vs last run +':'vs last run -')+Math.abs(ghostDelta), SW/2-85, y0+130); }
   g.textAlign='center';
   const a = archetype();
   if(a){ g.fillStyle='#8C6CFF'; g.font='800 19px sans-serif';
-    g.fillText('画像:'+a.name+' · 手速'+a.t.sp+' 冒险'+a.t.rk+' 规划'+a.t.pl+' 应变'+a.t.re, SW/2, SH-128); }
+    g.fillText('Profile: '+a.name+' · SPD '+a.t.sp+'  RISK '+a.t.rk+'  PLAN '+a.t.pl+'  REACT '+a.t.re, SW/2, SH-128); }
   g.fillStyle='#FF7A9E'; g.font='800 21px sans-serif';
   g.fillText(nearMissMsg, SW/2, SH-96);
   g.fillStyle='#C9CFFF'; g.font='700 17px sans-serif';
-  g.fillText('复盘:'+failReason, SW/2, SH-58);
+  g.fillText('Debrief: '+failReason, SW/2, SH-58);
 }
 /* ================= 失败回放(最后3.5秒) ================= */
 function drawReplay(now){
@@ -2269,7 +2269,7 @@ function drawReplay(now){
   }
   ctx.font='900 20px sans-serif'; ctx.textAlign='center';
   ctx.fillStyle='#FF5A79';
-  ctx.fillText('● 回放 · 最后几秒', W/2, 40);
+  ctx.fillText('● REPLAY · final seconds', W/2, 40);
   ctx.fillStyle = darkBG ? '#C9CFFF' : '#B0486B'; ctx.font='700 14px sans-serif';
   ctx.fillText(failReason, W/2, H-30);
 }
@@ -2308,7 +2308,7 @@ document.getElementById('againBtn').onclick = ()=>{
     resetWorld(); startGame('vs'); return;
   }
   if(mode==='daily'){
-    if(dailyTries<=0){ banner('今日 3 次已用完,试试自由练习'); document.getElementById('modeBtn').click(); return; }
+    if(dailyTries<=0){ banner('3 tries used — try Free Play!'); document.getElementById('modeBtn').click(); return; }
     dailyTries--; fmtDaily(); saveAll();
   }
   resetWorld(); startGame(mode);
@@ -2339,7 +2339,7 @@ window.__drop = (x,t,g) => { if(gameOver) return;
   readyAt = performance.now();
   curTier = nextTier; nextTier = pickTier(); drawNext(); };
 window.__state = () => ({score, best, fruits:fruits.length, maxTierSeen, gameOver, energy:fever, flowMult:+flowMult.toFixed(2), tilt:tilt.active, dragon:dragonPhase?dragonPhase.state:null, mode, timeLeft, dailyTries, unlocked:unlocked.size, platform:PLATFORM.name, paused, wave:waveNum, cleared:lastClearedWave, hearts, invaders:invaders.length, boss:invaders.some(v=>v.type===3), dda:ddaAdj, pressure:+boardPressure().toFixed(2)});
-window.__end = () => endGame('测试结束');
+window.__end = () => endGame('Test over');
 window.__prof = () => ({...prof, a: archetype()});
 window.__board = () => ({cur:curTier, next:nextTier,
   fruits: fruits.filter(f=>!f.plugin.dead&&!f.plugin.hole).map(f=>[Math.round(f.position.x), Math.round(f.position.y), f.plugin.tier])});
@@ -2364,17 +2364,17 @@ if(PLATFORM.yt){
 /* 启动:先读档,再进游戏 */
 PLATFORM.load().then(d => {
   best = d.best || 0;
-  document.getElementById('best').textContent = '最高 ' + best;
+  document.getElementById('best').textContent = 'Best ' + best;
   prevBest = best;
   unlocked = new Set(d.unlocked || []);
   goldCount = d.goldCount || 0;
   if(d.daily && d.daily.date === seedStr) dailyTries = Math.max(0, Math.min(3, d.daily.tries));
   bestWave = d.bestWave || 0;
   if(d.prof && d.prof.d) prof = d.prof;
-  if(bestWave > 0) document.getElementById('defendLabel').textContent = '波次入侵 · 最高守到第 '+bestWave+' 波';
+  if(bestWave > 0) document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+' waves';
   fmtDaily(); updateMenuStats();
 }).catch(()=>{}).finally(()=>{
-  /* 美术资产:内嵌包优先,其次尝试同目录 assets/sprites(失败静默回落代码绘制) */
+  /* 美术资产:内嵌包优先,其 tries left today尝试同目录 assets/sprites(失败静默回落代码绘制) */
   if(window.__EMBEDDED_SPRITES){
     for(const k in window.__EMBEDDED_SPRITES) DailyJarArt.set(k, window.__EMBEDDED_SPRITES[k]);
   } else { DailyJarArt.load('assets/sprites'); }
