@@ -184,6 +184,7 @@
       <div id="nextWrap"><canvas id="nextC" width="80" height="80"></canvas><span>NEXT</span></div>
       <button class="hbtn" id="dexBtn">🔭</button>
       <button class="hbtn" id="mute">🔊</button>
+      <button class="hbtn" id="homeBtn">🏠</button>
     </div>
     <div class="scorebox"><span id="score">0</span><span id="mult"></span><div id="best">Best 0</div><div id="ghost"></div></div>
   </div>
@@ -827,11 +828,11 @@ function updateHearts(){
 }
 function updateDefend(now, dt){
   if(mode!=='defend' || !started || gameOver) return;
-  /* 发波(含 BOSS waves与动态难度调节) */
+  /* 发波(含 BOSS与动态难度调节) */
   if(now > nextWaveAt){
     waveNum++; waveStartHearts = hearts;
     if(waveNum % 5 === 0){ /* 保底高潮:大王乌云 */
-      banner('Wave '+waveNum+' waves:THE BIG ONE IS HERE!!'); sfx.boss(); shake = Math.max(shake, 1.2);
+      banner('Wave '+waveNum+' — THE BIG ONE IS HERE!!'); sfx.boss(); shake = Math.max(shake, 1.2);
       invQueue.push({at: now + 800, type: 3});
       const n = Math.min(8, 2 + waveNum);
       for(let i=0;i<n;i++) invQueue.push({at: now + 1600 + i*700, type: 1});
@@ -959,7 +960,7 @@ function updateDefend(now, dt){
     if(d < Math.max(10, b.inv.r)){ hitInvader(b.inv, b.dmg, now); projectiles.splice(i,1); continue; }
     b.x += dx/d*sp; b.y += dy/d*sp;
   }
-  /* waves tries left today清空奖励 */
+  /* tries left today清空奖励 */
   if(waveNum > lastClearedWave && !invQueue.length && !invaders.some(v=>v.state!=='flee')){
     lastClearedWave = waveNum;
     const bonus = waveNum * 15;
@@ -1854,7 +1855,7 @@ function draw(now, ts){
         const clouds = nw>=3 ? Math.floor(n/4) : 0;
         ctx.font='900 15px sans-serif'; ctx.textAlign='center';
         ctx.fillStyle='rgba(255,120,140,'+(.6+.4*Math.sin(now/150))+')';
-        ctx.fillText('Wave '+nw+' waves '+sec+'s:bugs ×'+(n-clouds)+(clouds?'  clouds ×'+clouds:''), W/2, DANGER_Y-10);
+        ctx.fillText('Wave '+nw+' '+sec+'s: bugs ×'+(n-clouds)+(clouds?'  clouds ×'+clouds:''), W/2, DANGER_Y-10);
       }
     }
   }
@@ -2098,7 +2099,7 @@ function updateMenuStats(){
   const a = archetype();
   document.getElementById('menuStats').textContent =
     'Best '+best+' pts · Dex '+unlocked.size+'/10' +
-    (bestWave>0 ? ' · reached wave '+bestWave+' waves' : '') +
+    (bestWave>0 ? ' · reached wave '+bestWave+'' : '') +
     (a ? ' · '+a.name : '');
 }
 document.getElementById('mDaily').onclick = ()=>{ audio();
@@ -2178,7 +2179,7 @@ function endGame(reason){
     drawShareCard();
   }
   if(mode==='defend' && lastClearedWave > bestWave){ bestWave = lastClearedWave;
-    document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+' waves'; }
+    document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+''; }
   PLATFORM.sendScore(score);
   saveAll();
 }
@@ -2313,14 +2314,20 @@ document.getElementById('againBtn').onclick = ()=>{
   }
   resetWorld(); startGame(mode);
 };
-document.getElementById('modeBtn').onclick = ()=>{
+function goMenu(){
   resetWorld(); started = false;
   document.body.classList.remove('playing');
   document.getElementById('timeRow').classList.remove('on');
   document.getElementById('heartRow').classList.remove('on');
+  document.getElementById('over').classList.remove('show');
   vs = null;
   updateMenuStats();
   document.getElementById('modeSel').classList.add('show');
+}
+document.getElementById('modeBtn').onclick = goMenu;
+document.getElementById('homeBtn').onclick = ()=>{
+  if(document.getElementById('modeSel').classList.contains('show')) return;
+  goMenu();
 };
 document.getElementById('replayBtn').onclick = ()=>{
   if(replayBuf.length < 5) return;
@@ -2371,7 +2378,7 @@ PLATFORM.load().then(d => {
   if(d.daily && d.daily.date === seedStr) dailyTries = Math.max(0, Math.min(3, d.daily.tries));
   bestWave = d.bestWave || 0;
   if(d.prof && d.prof.d) prof = d.prof;
-  if(bestWave > 0) document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+' waves';
+  if(bestWave > 0) document.getElementById('defendLabel').textContent = 'Waves invade · best: wave '+bestWave+'';
   fmtDaily(); updateMenuStats();
 }).catch(()=>{}).finally(()=>{
   /* 美术资产:内嵌包优先,其 tries left today尝试同目录 assets/sprites(失败静默回落代码绘制) */
